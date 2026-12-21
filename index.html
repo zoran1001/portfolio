@@ -380,9 +380,6 @@ window.portfolioText=(title,field,fallback)=>{
    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#dfd8c7';g.font='500 16px Arial,sans-serif';g.fillText(item.group,w/2,80);
    g.fillStyle='#f7f1e8';g.font='700 48px ZoranPixel,"Microsoft YaHei","PingFang SC",Arial,sans-serif';g.fillText(window.portfolioText(item.title,'title',item.title),w/2,151,w*.86);
    g.fillStyle='#e3d9cb';g.font='500 14px Arial,sans-serif';g.fillText('STUDY  /  '+String(item.serial).padStart(2,'0'),w/2,218);
-   const low=document.createElement('canvas');low.width=175;low.height=76;
-   low.getContext('2d').drawImage(c,0,0,175,76);
-   g.imageSmoothingEnabled=false;g.drawImage(low,0,0,w,h);
    item.texture=c;return c;
  }
  function proj(a){
@@ -405,6 +402,69 @@ window.portfolioText=(title,field,fallback)=>{
    paint.globalAlpha=1;
    hit.push({left:first.x,right:end.x,top:mid.y-mid.h*.56,bottom:mid.y+mid.h*.56,index});
  }
+
+ // Layered pixel scenery behind the project ribbon.
+ let sceneX=0,sceneY=0;
+ const sceneHash=(n)=>{let x=Math.imul(n+71,1597334677);x^=x>>>16;x=Math.imul(x,2246822519);return ((x^(x>>>13))>>>0)/4294967296;};
+ cvs.addEventListener('pointermove',e=>{
+  const r=cvs.getBoundingClientRect();
+  sceneX=(e.clientX-r.left-W/2)/Math.max(1,W);
+  sceneY=(e.clientY-r.top-H/2)/Math.max(1,H);
+ },{passive:true});
+ cvs.addEventListener('pointerleave',()=>{sceneX=sceneY=0;});
+ function scenery(now){
+  const t=light.matches?0:now*.00025, shift=light.matches?0:pos;
+  ctx.save();
+  // Three depths of square stars move at different speeds as the ribbon turns.
+  const stars=['#8059dd','#ab8aff','#d4c1ff','#7457bf'];
+  for(let i=0;i<150;i++){
+   const depth=.35+sceneHash(i*7+1)*.85;
+   const x=wrap(sceneHash(i*7+2)*W-shift*W*.027*depth-sceneX*W*.05*depth,W);
+   const y=H*(.10+sceneHash(i*7+3)*.57)+sceneY*H*.035*depth;
+   const size=(i%17===0?3:1.5)*depth;
+   ctx.globalAlpha=(.20+sceneHash(i*7+4)*.42)*(.80+.20*Math.sin(t*2+i));
+   ctx.fillStyle=stars[i%stars.length];ctx.fillRect(Math.round(x),Math.round(y),size,size);
+   if(i%23===0){ctx.fillRect(x-size*1.5,y,size*4,1);ctx.fillRect(x,y-size*1.5,1,size*4);}
+  }
+  // Perspective floor, fading toward the ribbon and the controls.
+  const horizon=H*.61, floor=H*.89, center=W*(.5+sceneX*.07);
+  ctx.strokeStyle='#7853bb';ctx.lineWidth=1;
+  for(let k=-15;k<=15;k++){
+   ctx.globalAlpha=.09;ctx.beginPath();
+   ctx.moveTo(center+k*W*.009,horizon);
+   ctx.lineTo(center+k*W*.095-shift*W*.012,floor);ctx.stroke();
+  }
+  for(let k=1;k<=12;k++){
+   const f=k/12,y=horizon+(floor-horizon)*f*f;
+   ctx.globalAlpha=.055+.065*f;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  }
+  // Floating voxel sculpture rotates above the ribbon.
+  const angle=t*.7+shift*.55+sceneX*.45, tilt=.32+sceneY*.25;
+  const scale=Math.min(W,H)*.014, ox=W*.5,oy=H*.265;
+  const vox=[];
+  for(let x=-3;x<=3;x++)for(let y=-3;y<=3;y++)for(let z=-3;z<=3;z++){
+   const shell=Math.max(Math.abs(x),Math.abs(y),Math.abs(z));
+   const cut=(Math.abs(x)+Math.abs(y)+Math.abs(z))>6;
+   if(shell!==3||cut||((x+y+z)%5===0))continue;
+   const xx=x*Math.cos(angle)-z*Math.sin(angle),zz=x*Math.sin(angle)+z*Math.cos(angle);
+   const yy=y*Math.cos(tilt)-zz*Math.sin(tilt),depth=y*Math.sin(tilt)+zz*Math.cos(tilt);
+   vox.push({x:ox+xx*scale,y:oy+yy*scale,z:depth});
+  }
+  vox.sort((a,b)=>a.z-b.z);
+  for(const v of vox){
+   const f=(v.z+5)/10;
+   ctx.globalAlpha=.32+f*.50;ctx.fillStyle=f>.65?'#c9a8ff':f>.35?'#8855e8':'#55339c';
+   const q=scale*.76;ctx.fillRect(Math.round(v.x-q/2),Math.round(v.y-q/2),q,q);
+  }
+  // Small orbiting pixels make the object feel suspended.
+  for(let k=0;k<18;k++){
+   const a=k*tau/18+t*.5+shift*.22;
+   const x=ox+Math.cos(a)*scale*6.2,y=oy+Math.sin(a)*scale*1.6;
+   ctx.globalAlpha=.22+.35*(Math.sin(a)+1)/2;ctx.fillStyle='#ac7bff';
+   ctx.fillRect(Math.round(x),Math.round(y),2,2);
+  }
+  ctx.restore();
+ }
  function frame(now){
    raf=0;if(!dlg.open||detail.hidden===false)return;
    const delta=Math.min(45,now-(last||now-16));last=now;
@@ -413,6 +473,7 @@ window.portfolioText=(title,field,fallback)=>{
    ctx.setTransform(D,0,0,D,0,0);paint.setTransform(D,0,0,D,0,0);
    paint.clearRect(0,0,W,H);ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
    const halo=ctx.createRadialGradient(W*.5,H*.58,0,W*.5,H*.58,Math.max(W,H)*.54);halo.addColorStop(0,'#201031');halo.addColorStop(.57,'#10091c');halo.addColorStop(1,ink);ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+   scenery(now);
    hit=[];
    const c=Math.round(pos), fr=c-pos;
    [c-2,c+2,c-1,c+1,c].forEach(n=>slide(items[wrap(n,items.length)],(n-c+fr)*.545,n));
