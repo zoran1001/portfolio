@@ -172,7 +172,7 @@ html{scroll-behavior:auto}
 <footer class="foot"><h2>Thanks for looking.</h2><p>周占占 · Graphic &amp; Visual Designer</p></footer>
 <dialog id="work-ring" aria-labelledby="ring-heading">
  <header class="ring-header"><button type="button" class="ring-back" aria-label="Back to home"><span aria-hidden="true">&#8592;</span> HOME</button><h1 id="ring-heading">SELECTED WORK</h1><span class="ring-label">01 / 08</span></header>
- <canvas class="ring-scene" aria-hidden="true"></canvas>
+ <button class="language-toggle ring-language" type="button" aria-label="Switch language">EN</button><canvas class="ring-scene" aria-hidden="true"></canvas>
  <div class="ring-controls">
   <p class="ring-instruction" aria-live="polite"></p>
   <button type="button" class="ring-open">VIEW PROJECT <span aria-hidden="true">&#8599;</span></button>
@@ -186,7 +186,7 @@ html{scroll-behavior:auto}
 .header{grid-template-columns:auto 1fr auto auto}
 .header .links{grid-column:auto;justify-self:end}
 .language-toggle{border:1px solid #b7a9ed80;background:#17132b88;color:#f4efff;border-radius:20px;padding:7px 12px;font:600 11px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
-.language-toggle:hover{border-color:#d8caff}
+.language-toggle:hover{border-color:#d8caff}#work-ring .ring-language{position:absolute;z-index:3;right:clamp(12px,3vw,42px);top:55px;border:1px solid #b7a9ed80;background:#17132b;color:#f4efff}.ring-detail:not([hidden])~.ring-language{display:none}
 @media(max-width:610px){.header{gap:8px}.header .links{margin-left:0;gap:9px}.language-toggle{padding:6px 8px}}
 </style>
 <script>
@@ -205,7 +205,7 @@ window.portfolioText=(title,field,fallback)=>{
   const key=node.textContent.trim();
   if(Object.prototype.hasOwnProperty.call(pairs,key))originals.set(node,{key,raw:node.textContent});
  }
- const button=document.querySelector('.language-toggle');
+ const buttons=[...document.querySelectorAll('.language-toggle')];
  function apply(lang){
   window.portfolioLanguage=lang;document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -213,12 +213,12 @@ window.portfolioText=(title,field,fallback)=>{
    const entry=originals.get(n);if(!entry)continue;
    const [zh,en]=pairs[entry.key];n.textContent=entry.raw.replace(entry.key,lang==='zh'?zh:en);
   }
-  button.textContent=lang==='zh'?'EN':'中文';
-  button.setAttribute('aria-label',lang==='zh'?'Switch to English':'切换到中文');
+  buttons.forEach(button=>{button.textContent=lang==='zh'?'EN':'中文';
+  button.setAttribute('aria-label',lang==='zh'?'Switch to English':'切换到中文');});
   try{localStorage.setItem('portfolio-language',lang);}catch(_){}
   window.dispatchEvent(new Event('portfolio-language-change'));
  }
- button.addEventListener('click',()=>apply(window.portfolioLanguage==='zh'?'en':'zh'));
+ buttons.forEach(button=>button.addEventListener('click',()=>apply(window.portfolioLanguage==='zh'?'en':'zh')));
  let lang='zh';try{if(localStorage.getItem('portfolio-language')==='en')lang='en';}catch(_){}
  apply(lang);
 })();
