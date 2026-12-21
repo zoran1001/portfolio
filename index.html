@@ -116,14 +116,12 @@ html{scroll-behavior:auto}
 
 
 #home .ring-hero h1.hero-title{
-  width:min(94vw,1100px);max-width:none;margin:0 0 5svh;padding:0;
-  font-size:0;line-height:1;letter-spacing:0;text-shadow:none;white-space:normal;
+  position:relative;z-index:2;margin:0 0 5svh;padding:0;max-width:96vw;
+  font:italic 900 min(13vw,185px)/.9 "Arial Black",Arial,sans-serif;
+  letter-spacing:-.075em;color:#ede8ff;text-shadow:0 0 28px #a48aff38;
+  transform:scaleX(.88);white-space:nowrap;
 }
-.hero-mark{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px #694cff45)}
-@media(max-width:520px){
- #home .ring-hero h1.hero-title{width:96vw;margin-bottom:7svh}
- .hero-mark{filter:drop-shadow(0 0 12px #694cff45)}
-}
+.afterimage-trail{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* Artwork appears only in the project detail. Show the complete layout without cropping. */
 .ring-detail figure{text-align:left;max-width:980px;margin:0 auto 45px}
 .ring-detail .ring-close-project{position:sticky;top:0;z-index:2;background:#0d0d0ef5;border:1px solid #504d47;padding-inline:14px}
@@ -138,31 +136,8 @@ html{scroll-behavior:auto}
 <canvas id="pixel-trail" aria-hidden="true"></canvas><a class="skip" href="#work">跳到作品</a>
 <header class="header"><a class="brand" href="#home">周占占 / Zoran</a><span>Graphic &amp; Visual Designer</span><nav class="links" aria-label="站内导航"><a href="#work">Work</a><a href="#about">About</a><a href="#play">Playground</a></nav><button class="language-toggle" type="button" aria-label="Switch language">EN</button></header>
 <main id="home">
-<section class="stage" aria-label="Break the Grid">
-<div class="room look-room"><div class="ring-hero"><canvas class="pixel-universe" aria-hidden="true"></canvas><h1 class="hero-title" aria-label="Break the Grid."><svg class="hero-mark" viewBox="0 0 1000 430" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="type-ice" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#e5ddff"/><stop offset="1" stop-color="#a99aff"/></linearGradient>
- <pattern id="type-lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 5H6" stroke="#5547a4" stroke-width="1" opacity=".38"/></pattern>
- <g id="type-shape" fill-rule="evenodd"><g transform="translate(48 36) scale(1)"><path transform="translate(0 0)" d="M0 0H76L100 24V55L87 69L100 83V116L76 140H0Z M28 25V57H67L74 50V33L66 25Z M28 82V115H66L74 107V91L65 82Z"/><path transform="translate(112 0)" d="M0 0H75L100 25V65L80 84L105 140H73L50 88H28V140H0Z M28 25V63H65L74 54V35L64 25Z"/><path transform="translate(224 0)" d="M0 0H100V25H28V55H87V80H28V115H100V140H0Z"/><path transform="translate(336 0)" d="M0 140L28 0H72L100 140H71L65 108H35L29 140Z M40 82H60L50 26Z"/><path transform="translate(448 0)" d="M0 0H28V57L69 0H102L53 68L105 140H71L28 80V140H0Z"/><path transform="translate(586 0)" d="M0 0H100V27H64V140H36V27H0Z"/><path transform="translate(698 0)" d="M0 0H28V55H72V0H100V140H72V82H28V140H0Z"/><path transform="translate(810 0)" d="M0 0H100V25H28V55H87V80H28V115H100V140H0Z"/></g><g transform="translate(222 202) scale(1.38)"><path transform="translate(0 0)" d="M24 0H78L100 22V42H72V29H32L28 34V107L35 114H72V87H52V64H100V117L77 140H24L0 116V24Z"/><path transform="translate(112 0)" d="M0 0H75L100 25V65L80 84L105 140H73L50 88H28V140H0Z M28 25V63H65L74 54V35L64 25Z"/><path transform="translate(224 0)" d="M0 0H100V25H64V115H100V140H0V115H36V25H0Z"/><path transform="translate(336 0)" d="M0 0H72L100 28V112L72 140H0Z M28 26V114H59L72 101V39L59 26Z"/><path transform="translate(448 0)" d="M0 104H36V140H0Z"/></g></g>
- <mask id="type-cut"><rect width="1000" height="430" fill="white"/><path d="M25 120L970 87V92L25 125Z M130 315L970 289V294L130 320Z" fill="black"/></mask>
- <clipPath id="type-slice"><path d="M20 119L975 86V98L20 131Z M140 313L975 287V300L140 326Z"/></clipPath>
-</defs>
-<g fill="none" stroke="#a69aff" opacity=".46" stroke-width="1">
- <path d="M18 48V14H62 M937 14H979V48 M18 378V413H62 M937 413H979V378"/>
- <path d="M27 188H961 M193 205V396" stroke-dasharray="3 7" opacity=".5"/>
- <path d="M39 177V192 M950 177V192 M184 397H204"/>
-</g>
-<g fill="#7962ff" opacity=".8" transform="translate(-7 5)"><use href="#type-shape"/></g>
-<g fill="#76baff" opacity=".65" transform="translate(4 -2)"><use href="#type-shape"/></g>
-<g mask="url(#type-cut)"><use href="#type-shape" fill="url(#type-ice)"/><use href="#type-shape" fill="url(#type-lines)" opacity=".40"/></g>
-<g clip-path="url(#type-slice)" transform="translate(11 0)"><use href="#type-shape" fill="#d6c6ff"/></g>
-<g fill="#a996ff">
- <path d="M25 66h11v11H25z M10 84h8v8h-8z M29 144h7v7h-7z M953 115h12v12h-12z M969 131h7v7h-7z M934 154h7v7h-7z"/>
- <path d="M152 260h13v13h-13z M171 279h8v8h-8z M139 294h6v6h-6z M920 359h10v10h-10z M937 377h6v6h-6z"/>
-</g>
-<g fill="#79caff"><path d="M31 95h5v5h-5z M948 137h7v7h-7z M177 246h6v6h-6z M910 379h5v5h-5z"/></g>
-<g fill="#d8ccff" opacity=".85"><path d="M60 194h63v2H60z M131 194h15v2h-15z M857 411h50v2h-50z"/></g>
-</svg></h1></div></div>
+<section class="stage" aria-label="Afterimage">
+<div class="room look-room"><div class="ring-hero"><canvas class="pixel-universe" aria-hidden="true"></canvas><canvas class="afterimage-trail" aria-hidden="true"></canvas><h1 class="hero-title" aria-label="Afterimage">AFTERIMAGE.</h1></div></div>
 <p class="tease"><a href="#work">Enter Work <span aria-hidden="true">↗</span></a></p>
 </section>
 <div class="home-profile" id="about">
@@ -567,6 +542,61 @@ window.portfolioText=(title,field,fallback)=>{
    hero.dataset.render='pixel';
  }
  new ResizeObserver(draw).observe(hero);draw();
+})();
+</script>
+<script>
+(()=>{
+ const canvas=document.querySelector('.afterimage-trail'),hero=canvas.parentElement,title=hero.querySelector('.hero-title');
+ const ctx=canvas.getContext('2d'),mask=document.createElement('canvas'),m=mask.getContext('2d',{willReadFrequently:true});
+ if(!ctx||!m)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let W=0,H=0,points=[],raf=0,visible=true,last=0;
+ function resize(){
+  const r=hero.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;
+  const d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+  mask.width=Math.ceil(W);mask.height=Math.ceil(H);
+  const style=getComputedStyle(title),tr=title.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+  m.clearRect(0,0,W,H);
+  m.save();m.translate(tr.left-hr.left+tr.width/2,tr.top-hr.top+tr.height/2);
+  m.scale(.88,1);m.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  m.textAlign='center';m.textBaseline='middle';m.letterSpacing=style.letterSpacing;
+  m.fillStyle='white';m.fillText(title.textContent,0,0);m.restore();
+  const data=m.getImageData(0,0,mask.width,mask.height).data,step=W<600?3:5;
+  points=[];
+  for(let y=0;y<mask.height;y+=step)for(let x=0;x<mask.width;x+=step){
+   if(data[(y*mask.width+x)*4+3]>110){
+    const seed=((Math.imul(x+19,73856093)^Math.imul(y+31,19349663))>>>0)/4294967296;
+    points.push([x,y,seed]);
+   }
+  }
+  draw(0);start();
+ }
+ function draw(now){
+  ctx.clearRect(0,0,W,H);
+  const t=now*.0007,reach=Math.min(W*.19,245),step=W<600?3:5;
+  for(let layer=9;layer>=1;layer--){
+   const f=layer/9,dx=reach*f,dy=-reach*.68*f;
+   ctx.fillStyle=layer>5?'#8756ff':'#aa8cff';
+   for(const [x,y,seed] of points){
+    if(seed<.13+f*.51)continue;
+    const wave=Math.sin(x*.012+t+f*3)*Math.min(17,W*.022)*f;
+    const shimmer=.76+.24*Math.sin(t*1.5+seed*20+x*.008);
+    ctx.globalAlpha=(1-f*.89)*.52*shimmer;
+    const size=Math.max(1,step*(.84-f*.30));
+    ctx.fillRect(Math.round(x+dx),Math.round(y+dy+wave),size,size);
+   }
+  }
+  ctx.globalAlpha=1;
+ }
+ function tick(now){raf=0;if(!visible||document.hidden||reduced.matches)return;if(now-last>32){draw(now);last=now;}start();}
+ function start(){if(!raf&&visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(tick);}
+ function pause(){if(raf)cancelAnimationFrame(raf);raf=0;}
+ new ResizeObserver(resize).observe(hero);
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)start();else pause();}).observe(hero);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else start();});
+ reduced.addEventListener('change',()=>{pause();if(reduced.matches)draw(0);else start();});
+ resize();
 })();
 </script>
 </body>
