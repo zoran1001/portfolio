@@ -116,10 +116,10 @@ html{scroll-behavior:auto}
 
 
 #home .ring-hero h1.hero-title{
-  position:relative;z-index:2;margin:0 0 5svh;padding:0;max-width:96vw;
-  font:italic 900 min(13vw,185px)/.9 "Arial Black",Arial,sans-serif;
+  position:absolute;left:50%;top:47.5%;z-index:2;margin:0;padding:0;max-width:none;width:max-content;
+  font:italic 900 min(15.5vw,220px)/.9 "Arial Black",Arial,sans-serif;
   letter-spacing:-.075em;color:#ede8ff;text-shadow:0 0 28px #a48aff38;
-  transform:scaleX(.88);white-space:nowrap;
+  transform:translate(-50%,-50%) scaleX(.72);white-space:nowrap;
 }
 .afterimage-trail{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* Artwork appears only in the project detail. Show the complete layout without cropping. */
@@ -559,7 +559,7 @@ window.portfolioText=(title,field,fallback)=>{
   const style=getComputedStyle(title),tr=title.getBoundingClientRect(),hr=hero.getBoundingClientRect();
   m.clearRect(0,0,W,H);
   m.save();m.translate(tr.left-hr.left+tr.width/2,tr.top-hr.top+tr.height/2);
-  m.scale(.88,1);m.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  m.scale(.72,1);m.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
   m.textAlign='center';m.textBaseline='middle';m.letterSpacing=style.letterSpacing;
   m.fillStyle='white';m.fillText(title.textContent,0,0);m.restore();
   const data=m.getImageData(0,0,mask.width,mask.height).data,step=W<600?3:5;
@@ -574,15 +574,15 @@ window.portfolioText=(title,field,fallback)=>{
  }
  function draw(now){
   ctx.clearRect(0,0,W,H);
-  const t=now*.0007,reach=Math.min(W*.19,245),step=W<600?3:5;
+  const t=now*.0007,reach=Math.min(W*.26,340),step=W<600?3:5;
   for(let layer=9;layer>=1;layer--){
-   const f=layer/9,dx=reach*f,dy=-reach*.68*f;
+   const f=layer/9,dx=reach*f,dy=-reach*.80*f;
    ctx.fillStyle=layer>5?'#8756ff':'#aa8cff';
    for(const [x,y,seed] of points){
     if(seed<.13+f*.51)continue;
-    const wave=Math.sin(x*.012+t+f*3)*Math.min(17,W*.022)*f;
+    const wave=Math.sin(x*.012+t+f*3)*Math.min(25,W*.028)*f;
     const shimmer=.76+.24*Math.sin(t*1.5+seed*20+x*.008);
-    ctx.globalAlpha=(1-f*.89)*.52*shimmer;
+    ctx.globalAlpha=(1-f*.89)*.32*shimmer;
     const size=Math.max(1,step*(.84-f*.30));
     ctx.fillRect(Math.round(x+dx),Math.round(y+dy+wave),size,size);
    }
