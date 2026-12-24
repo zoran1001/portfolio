@@ -117,9 +117,9 @@ html{scroll-behavior:auto}
 
 #home .ring-hero h1.hero-title{
   position:absolute;left:50%;top:47.5%;z-index:2;margin:0;padding:0;max-width:none;width:max-content;
-  font:italic 900 min(15.5vw,220px)/.9 "Arial Black",Arial,sans-serif;
-  letter-spacing:-.075em;color:#ede8ff;text-shadow:0 0 28px #a48aff38;
-  transform:translate(-50%,-50%) scaleX(.72);white-space:nowrap;
+  font:italic 900 min(13.2vw,180px)/.9 "Arial Black",Arial,sans-serif;
+  letter-spacing:-.075em;background:linear-gradient(105deg,#f0eaff 8%,#e0c9ff 58%,#a98aff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-mask-image:linear-gradient(105deg,transparent 0%,#000 23%,#000 100%);mask-image:linear-gradient(105deg,transparent 0%,#000 23%,#000 100%);text-shadow:none;filter:drop-shadow(0 0 24px #8857ff36);
+  transform:translate(-50%,-50%) scaleX(.76) rotate(-7deg);white-space:nowrap;
 }
 .afterimage-trail{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* Artwork appears only in the project detail. Show the complete layout without cropping. */
@@ -194,8 +194,8 @@ body>.header{color:var(--px-text)}
 <canvas id="pixel-trail" aria-hidden="true"></canvas><a class="skip" href="#work">跳到作品</a>
 <header class="header"><a class="brand" href="#home">周占占 / Zoran</a><span>Graphic &amp; Visual Designer</span><nav class="links" aria-label="站内导航"><a href="#work">Work</a><a href="#about">About</a><a href="#play">Playground</a></nav><button class="language-toggle" type="button" aria-label="Switch language">EN</button></header>
 <main id="home">
-<section class="stage" aria-label="Afterimage">
-<div class="room look-room"><div class="ring-hero"><canvas class="pixel-universe" aria-hidden="true"></canvas><canvas class="afterimage-trail" aria-hidden="true"></canvas><h1 class="hero-title" aria-label="Afterimage">AFTERIMAGE.</h1></div></div>
+<section class="stage" aria-label="Make It Move">
+<div class="room look-room"><div class="ring-hero"><canvas class="pixel-universe" aria-hidden="true"></canvas><canvas class="afterimage-trail" aria-hidden="true"></canvas><h1 class="hero-title" aria-label="Make It Move.">MAKE IT MOVE.</h1></div></div>
 <p class="tease"><a href="#work">Enter Work <span aria-hidden="true">↗</span></a></p>
 </section>
 <div class="home-profile" id="about">
@@ -681,7 +681,7 @@ window.portfolioText=(title,field,fallback)=>{
   const style=getComputedStyle(title),tr=title.getBoundingClientRect(),hr=hero.getBoundingClientRect();
   m.clearRect(0,0,W,H);
   m.save();m.translate(tr.left-hr.left+tr.width/2,tr.top-hr.top+tr.height/2);
-  m.scale(.72,1);m.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  m.scale(.76,1);m.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
   m.textAlign='center';m.textBaseline='middle';m.letterSpacing=style.letterSpacing;
   m.fillStyle='white';m.fillText(title.textContent,0,0);m.restore();
   const data=m.getImageData(0,0,mask.width,mask.height).data,step=W<600?3:5;
@@ -699,12 +699,12 @@ window.portfolioText=(title,field,fallback)=>{
   const t=now*.0007,reach=Math.min(W*.26,340),step=W<600?3:5;
   for(let layer=9;layer>=1;layer--){
    const f=layer/9,dx=reach*f,dy=-reach*.80*f;
-   ctx.fillStyle=layer>5?'#8756ff':'#aa8cff';
+   ctx.fillStyle=layer>6?'#ae54ff':layer>3?'#8064ff':'#56a9ff';
    for(const [x,y,seed] of points){
     if(seed<.13+f*.51)continue;
     const wave=Math.sin(x*.012+t+f*3)*Math.min(25,W*.028)*f;
     const shimmer=.76+.24*Math.sin(t*1.5+seed*20+x*.008);
-    ctx.globalAlpha=(1-f*.89)*.32*shimmer;
+    ctx.globalAlpha=(1-f*.89)*.43*shimmer;
     const size=Math.max(1,step*(.84-f*.30));
     ctx.fillRect(Math.round(x+dx),Math.round(y+dy+wave),size,size);
    }
