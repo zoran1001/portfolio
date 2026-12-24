@@ -709,6 +709,18 @@ window.portfolioText=(title,field,fallback)=>{
     ctx.fillRect(Math.round(x+dx),Math.round(y+dy+wave),size,size);
    }
   }
+  // Independent motes stream continuously from the dissolving letter edges.
+  const duration=Math.min(W*.62,760),seconds=now*.001;
+  for(const [x,y,seed] of points){
+   if(seed<.79)continue;
+   const speed=34+seed*72,travel=(seconds*speed+seed*duration)%duration;
+   const progress=travel/duration,drift=Math.sin(seconds*2.2+seed*31)*5;
+   const alpha=(1-progress)**1.35*(.40+seed*.48);
+   ctx.globalAlpha=alpha;
+   ctx.fillStyle=progress<.34?'#bf62ff':progress<.68?'#916bff':'#58b9ff';
+   const size=seed>.97?4:seed>.90?3:2;
+   ctx.fillRect(Math.round(x+travel*.78),Math.round(y-travel*.48+drift),size,size);
+  }
   ctx.globalAlpha=1;
  }
  function tick(now){raf=0;if(!visible||document.hidden||reduced.matches)return;if(now-last>32){draw(now);last=now;}start();}
