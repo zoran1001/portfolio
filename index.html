@@ -191,7 +191,7 @@ body>.header{color:var(--px-text)}
 </style>
 
 <style id="bold-collage-theme">
-:root{--paper:#f4f0e6;--ink:#101010;--red:#f13c2c;--blue:#1939e5;--yellow:#f4db27;--line:#191919;--soft:#302d29;--bio-line:#171717;--bio-text:#101010;--bio-soft:#24211e;--bio-accent:#1839e5;--ring-bg:#111;--ring-text:#f5f0e6;background:var(--paper);color:var(--ink);color-scheme:light}
+:root{--paper:#f4f0e6;--ink:#101010;--red:#f13c2c;--blue:#1939e5;--yellow:#f4db27;--line:#191919;--soft:#302d29;--bio-line:#171717;--bio-text:#101010;--bio-soft:#24211e;--bio-accent:#1839e5;--ring-bg:#090611;--ring-text:#eee6ff;background:var(--paper);color:var(--ink);color-scheme:light}
 body{background:var(--paper);color:var(--ink);font-family:Arial,'Microsoft YaHei',sans-serif}
 #pixel-trail{display:none}
 .header{position:absolute;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:21px clamp(18px,3.5vw,54px);color:var(--paper);text-shadow:2px 2px #111;font:700 12px Arial,sans-serif;letter-spacing:.08em}
@@ -241,26 +241,12 @@ body{background:var(--paper);color:var(--ink);font-family:Arial,'Microsoft YaHei
 .bio-skill-group meter::-webkit-meter-optimum-value{background:var(--blue)}
 .bio-skill-group meter::-moz-meter-bar{background:var(--blue)}
 .bio-endline a{color:#111;border-color:var(--red);border-width:3px;font-weight:900}
-#work-ring{background:#111;color:#f5f0e6}
-#work-ring::backdrop{background:#111}
-.ring-header{font-family:Arial,sans-serif;font-weight:900;letter-spacing:.06em;color:#f5f0e6}
-.ring-label{background:var(--yellow);color:#111;padding:6px 8px}
-#work-ring .ring-back{font-weight:900}
-#work-ring .ring-language{background:var(--yellow);color:#111}
-.ring-scene{image-rendering:auto}
-.ring-controls{pointer-events:none}
-.ring-instruction{font:900 clamp(20px,3vw,42px)/1 Arial,sans-serif!important;letter-spacing:-.055em!important;color:var(--yellow)}
-.ring-open,#work-ring .ring-prev,#work-ring .ring-next{background:var(--red);color:#111;border:2px solid #111;box-shadow:4px 4px var(--yellow);font-weight:900}
-.ring-hint{color:#f5f0e6;font-weight:800}
-.ring-ticks button::after{border:1px solid #f4f0e6}
-.ring-ticks button[aria-current=true]::after{background:var(--yellow);border-color:var(--yellow)}
-.ring-detail{background:var(--paper);color:#111}
-.ring-detail .ring-close-project{position:sticky;top:0;z-index:4;padding:15px 0;background:var(--paper);color:#111;border-bottom:2px solid #111;font-weight:900}
-.ring-detail .work-kind{color:var(--blue);font-weight:900}
-.ring-detail h2{font:900 clamp(42px,8vw,110px)/.84 Arial,sans-serif;letter-spacing:-.09em;color:#111}
-.ring-detail .work-summary{color:#272522;font-weight:500}
-.ring-detail figcaption{border-bottom:2px solid #111}
-.ring-detail img{border:0}
+#work-ring{background:var(--ring-bg);color:var(--ring-text)}
+#work-ring::backdrop{background:var(--ring-bg)}
+.ring-header{font-family:ZoranPixel,Consolas,monospace;color:var(--ring-text)}
+#work-ring .ring-back{font-family:ZoranPixel,Consolas,monospace;font-weight:400}
+#work-ring .ring-language{background:#211239;border:1px solid #7950b0;color:#eee6ff;box-shadow:3px 3px #4d2984}
+.ring-scene{image-rendering:pixelated}
 .intro{background:var(--yellow);color:#111}
 .intro-top{border-color:#111;color:#111;font-weight:900}
 .lab{background:var(--blue);color:#f4f0e6;border:0;box-shadow:none}
@@ -284,7 +270,7 @@ body{background:var(--paper);color:var(--ink);font-family:Arial,'Microsoft YaHei
 </style>
 
 <style id="bold-collage-theme">
-:root{--paper:#f4f0e6;--ink:#101010;--red:#f13c2c;--blue:#1939e5;--yellow:#f4db27;--bio-line:#191919;--bio-text:#101010;--bio-soft:#302d29;--bio-accent:#1939e5;--ring-bg:#111;--ring-text:#f5f0e6;background:var(--paper);color:var(--ink);color-scheme:light}
+:root{--paper:#f4f0e6;--ink:#101010;--red:#f13c2c;--blue:#1939e5;--yellow:#f4db27;--bio-line:#191919;--bio-text:#101010;--bio-soft:#302d29;--bio-accent:#1939e5;--ring-bg:#090611;--ring-text:#eee6ff;background:var(--paper);color:var(--ink);color-scheme:light}
 body{background:var(--paper);color:var(--ink);font-family:Arial,'Microsoft YaHei',sans-serif}
 #pixel-trail{display:none}
 .header{position:absolute;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,3.5vw,54px);color:#f5f0e6;text-shadow:2px 2px #111;font:700 12px Arial,sans-serif;letter-spacing:.08em}.header a,.language-toggle{font-family:Arial,'Microsoft YaHei',sans-serif}
@@ -540,9 +526,9 @@ window.portfolioText=(title,field,fallback)=>{
    if(item.texture)return item.texture;
    const c=document.createElement('canvas');c.width=700;c.height=303;
    const g=c.getContext('2d'),w=c.width,h=c.height;
-   const colors=[['#ed3f2e','#1838dd'],['#1633d7','#f1d82d'],['#ef402e','#f1cf25'],['#1d39e4','#ec4030'],['#ed432e','#2345d9'],['#1c36da','#ecdb32'],['#ee422f','#f1d52b']];
+   const colors=[['#493477','#7943ae'],['#383071','#664ab3'],['#41235f','#8652af'],['#3b347d','#805ad3'],['#4f2a78','#7648bc'],['#333071','#6655aa'],['#452364','#7953a8']];
    const colorset=colors[(item.serial-1)%colors.length];
-   g.fillStyle='#111111';g.fillRect(0,0,w,h);
+   g.fillStyle='#110a20';g.fillRect(0,0,w,h);
    const wash=(x,y,r,colour)=>{const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,colour+'c9');l.addColorStop(.38,colour+'79');l.addColorStop(1,colour+'00');g.fillStyle=l;g.fillRect(0,0,w,h);};
    wash(116+(item.serial%3)*79,214,244,colorset[0]);wash(561-(item.serial%4)*44,76,289,colorset[1]);
    const shade=g.createLinearGradient(0,0,0,h);shade.addColorStop(0,'#070a146e');shade.addColorStop(.52,'#0b0d1612');shade.addColorStop(1,'#0a0c176d');
@@ -643,7 +629,7 @@ window.portfolioText=(title,field,fallback)=>{
    if(Math.abs(pos-target)<.001&&!drag){pos=target;if(Math.abs(pos)>items.length*10){pos=target=wrap(target,items.length);}}
    ctx.setTransform(D,0,0,D,0,0);paint.setTransform(D,0,0,D,0,0);
    paint.clearRect(0,0,W,H);ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
-   const halo=ctx.createRadialGradient(W*.5,H*.58,0,W*.5,H*.58,Math.max(W,H)*.54);halo.addColorStop(0,'#321516');halo.addColorStop(.57,'#151111');halo.addColorStop(1,ink);ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+   const halo=ctx.createRadialGradient(W*.5,H*.58,0,W*.5,H*.58,Math.max(W,H)*.54);halo.addColorStop(0,'#201031');halo.addColorStop(.57,'#10091c');halo.addColorStop(1,ink);ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
    scenery(now);
    hit=[];
    const c=Math.round(pos), fr=c-pos;
