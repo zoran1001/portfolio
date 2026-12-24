@@ -189,13 +189,184 @@ body>.header{color:var(--px-text)}
 .bio-endline a,.tease a{border-bottom-width:2px}
 .foot{background-image:repeating-linear-gradient(90deg,#442665 0,#442665 8px,transparent 8px,transparent 16px);background-repeat:no-repeat;background-size:100% 5px}
 </style>
+
+<style id="bold-collage-theme">
+:root{--paper:#f4f0e6;--ink:#101010;--red:#f13c2c;--blue:#1939e5;--yellow:#f4db27;--line:#191919;--soft:#302d29;--bio-line:#171717;--bio-text:#101010;--bio-soft:#24211e;--bio-accent:#1839e5;--ring-bg:#111;--ring-text:#f5f0e6;background:var(--paper);color:var(--ink);color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:Arial,'Microsoft YaHei',sans-serif}
+#pixel-trail{display:none}
+.header{position:absolute;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:21px clamp(18px,3.5vw,54px);color:var(--paper);text-shadow:2px 2px #111;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.header .brand{font-size:19px;font-weight:900;letter-spacing:-.06em}
+.header .links{display:flex;gap:clamp(15px,2.8vw,40px);align-items:center}
+.header .links a{font-weight:800;text-transform:uppercase}
+.header .links a:hover{background:var(--yellow);color:#111;text-shadow:none;padding:5px}
+.language-toggle,#work-ring .ring-language{border:0;border-radius:0;background:var(--yellow);color:#111;box-shadow:3px 3px #111;font:900 11px Arial,sans-serif}
+#home .stage{height:100svh;min-height:560px;background:var(--red)}
+#home .look-room{background:var(--red)}
+#home .ring-hero{display:block;position:absolute;inset:0;overflow:hidden;background:var(--red);color:var(--ink)}
+#home .ring-hero::after,#home .ring-hero::before{display:none}
+#home .pixel-universe,#home .afterimage-trail{display:none}
+.bold-home{position:absolute;inset:0;overflow:hidden;background:var(--red);color:#0b0b0b}
+.bold-index{position:absolute;z-index:3;top:100px;left:clamp(20px,4vw,58px);right:clamp(20px,4vw,58px);display:flex;justify-content:space-between;border-top:1px solid #111;padding-top:9px;font:700 10px Arial,sans-serif;letter-spacing:.1em}
+.bold-ghost{position:absolute;top:12%;left:-3%;font:900 clamp(230px,46vw,660px)/.72 Arial,sans-serif;letter-spacing:-.11em;color:#131313;white-space:nowrap}
+.bold-nameplate{position:absolute;z-index:2;left:4.5%;top:29%;display:flex;align-items:baseline;gap:.18em;transform:rotate(-5deg);font:900 clamp(82px,17.3vw,248px)/.79 Arial,sans-serif;letter-spacing:-.095em;color:var(--paper);text-shadow:7px 7px #131313}
+.bold-nameplate span:first-child{color:var(--yellow)}
+.bold-nameplate i{font-style:normal;color:var(--blue)}
+.bold-blue-panel{position:absolute;z-index:4;left:5%;bottom:14%;width:min(440px,43vw);min-height:130px;padding:20px 24px;background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:12px;box-shadow:8px 8px #101010;transform:rotate(-2deg)}
+.bold-blue-panel b{font-size:clamp(24px,4vw,55px);font-weight:900;letter-spacing:-.08em}
+.bold-blue-panel span{font-size:clamp(13px,1.5vw,20px);font-weight:900;line-height:1.04}
+.bold-blue-panel em{font:normal 34px Arial}
+.bold-yellow-note{position:absolute;z-index:3;right:7%;bottom:13%;padding:20px 24px;background:var(--yellow);font:900 clamp(22px,3vw,42px)/.9 Arial,sans-serif;letter-spacing:-.06em;transform:rotate(5deg);box-shadow:6px 6px #111}
+.bold-yellow-note span{display:block;margin-top:17px;font:700 9px Arial;letter-spacing:.12em}
+.bold-red-slash{position:absolute;right:8%;top:20%;width:15vw;height:43%;background:var(--blue);transform:skew(-23deg) rotate(7deg);opacity:.86}
+.bold-footnote{position:absolute;bottom:27px;left:clamp(20px,4vw,58px);margin:0;font:700 10px Arial,sans-serif;letter-spacing:.12em}
+#home .tease{z-index:6;right:clamp(20px,4vw,58px);left:auto;top:auto;bottom:22px;transform:none}
+#home .tease a{padding:12px 15px;background:var(--yellow);color:#111;border:2px solid #111;box-shadow:4px 4px #111;font:900 12px Arial,sans-serif;letter-spacing:.07em;text-shadow:none}
+.home-profile{--bio-line:#171717;--bio-text:#111;--bio-soft:#272522;--bio-accent:#1739e7;background:var(--paper);color:#111}
+.bio-indexline,.bio-chapter{border-color:#171717}
+.bio-indexline{font-weight:800;color:#111}
+.bio-rail>span,.bio-dates,.bio-skill-group small{color:var(--blue);font-weight:900}
+.bio-rail h2{font:900 clamp(42px,7vw,105px)/.78 Arial,sans-serif;letter-spacing:-.095em;text-transform:uppercase;color:#111}
+.bio-rail p{color:#111;font-weight:700}
+.bio-identity{position:relative}
+.bio-name-en{color:var(--red);font-weight:900}
+.bio-name-cn{font-weight:900;letter-spacing:-.06em}
+.bio-role{font-weight:800}
+.bio-timeline{border-left:3px solid var(--blue)}
+.bio-timeline li::before{background:var(--red);width:10px;height:10px;left:-25px;transform:rotate(45deg)}
+.bio-timeline h3{font-weight:900}
+.bio-description{color:#393632}
+.bio-skill-group{border-color:#111}
+.bio-skill-group h3{font-weight:900}
+.bio-skill-group meter,.bio-skill-group meter::-webkit-meter-bar{background:#ddd8cc}
+.bio-skill-group meter::-webkit-meter-optimum-value{background:var(--blue)}
+.bio-skill-group meter::-moz-meter-bar{background:var(--blue)}
+.bio-endline a{color:#111;border-color:var(--red);border-width:3px;font-weight:900}
+#work-ring{background:#111;color:#f5f0e6}
+#work-ring::backdrop{background:#111}
+.ring-header{font-family:Arial,sans-serif;font-weight:900;letter-spacing:.06em;color:#f5f0e6}
+.ring-label{background:var(--yellow);color:#111;padding:6px 8px}
+#work-ring .ring-back{font-weight:900}
+#work-ring .ring-language{background:var(--yellow);color:#111}
+.ring-scene{image-rendering:auto}
+.ring-controls{pointer-events:none}
+.ring-instruction{font:900 clamp(20px,3vw,42px)/1 Arial,sans-serif!important;letter-spacing:-.055em!important;color:var(--yellow)}
+.ring-open,#work-ring .ring-prev,#work-ring .ring-next{background:var(--red);color:#111;border:2px solid #111;box-shadow:4px 4px var(--yellow);font-weight:900}
+.ring-hint{color:#f5f0e6;font-weight:800}
+.ring-ticks button::after{border:1px solid #f4f0e6}
+.ring-ticks button[aria-current=true]::after{background:var(--yellow);border-color:var(--yellow)}
+.ring-detail{background:var(--paper);color:#111}
+.ring-detail .ring-close-project{position:sticky;top:0;z-index:4;padding:15px 0;background:var(--paper);color:#111;border-bottom:2px solid #111;font-weight:900}
+.ring-detail .work-kind{color:var(--blue);font-weight:900}
+.ring-detail h2{font:900 clamp(42px,8vw,110px)/.84 Arial,sans-serif;letter-spacing:-.09em;color:#111}
+.ring-detail .work-summary{color:#272522;font-weight:500}
+.ring-detail figcaption{border-bottom:2px solid #111}
+.ring-detail img{border:0}
+.intro{background:var(--yellow);color:#111}
+.intro-top{border-color:#111;color:#111;font-weight:900}
+.lab{background:var(--blue);color:#f4f0e6;border:0;box-shadow:none}
+.lab::before{background:var(--red);width:64px;height:8px}
+.word-toggle{border-radius:0;background:var(--yellow);color:#111;border:2px solid #111;font-weight:900}
+.huge{font:900 clamp(45px,10.5vw,170px)/.78 Arial,sans-serif;letter-spacing:-.10em}
+.foot{background:var(--red);color:#111;border-top:3px solid #111}
+.foot h2{font:900 clamp(55px,11vw,160px)/.78 Arial,sans-serif;letter-spacing:-.105em;color:#111}
+.foot h2::after{content:"";display:inline-block;width:.1em;height:.1em;margin-left:.08em;background:var(--yellow)}
+.foot p{font-weight:800}
+@media(max-width:650px){
+ .header{padding:15px 14px;gap:9px;flex-wrap:wrap}.header .brand{font-size:16px}.header .links{gap:10px}.header .links a{font-size:10px}.language-toggle{font-size:10px;padding:6px}
+ .bold-index{top:76px;font-size:8px}.bold-ghost{top:22%;font-size:58vw}.bold-nameplate{top:32%;left:2%;font-size:19vw;flex-wrap:wrap;gap:.12em}
+ .bold-blue-panel{left:5%;bottom:18%;width:70%;min-height:105px;padding:12px}.bold-yellow-note{right:5%;bottom:11%;padding:12px;font-size:20px}
+ .bold-footnote{bottom:14px;font-size:8px}#home .tease{right:16px;bottom:48px}
+ .bio-chapter{grid-template-columns:1fr}.bio-rail h2{font-size:58px}
+ .ring-header{padding-inline:12px;font-size:9px}.ring-controls{bottom:max(12px,env(safe-area-inset-bottom))}.ring-instruction{font-size:22px!important}
+ .ring-nav{gap:0}.ring-nav>button{width:28px}
+ .intro-top{font-size:9px}.lab{min-height:300px}
+}
+</style>
+
+<style id="bold-collage-theme">
+:root{--paper:#f4f0e6;--ink:#101010;--red:#f13c2c;--blue:#1939e5;--yellow:#f4db27;--bio-line:#191919;--bio-text:#101010;--bio-soft:#302d29;--bio-accent:#1939e5;--ring-bg:#111;--ring-text:#f5f0e6;background:var(--paper);color:var(--ink);color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:Arial,'Microsoft YaHei',sans-serif}
+#pixel-trail{display:none}
+.header{position:absolute;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,3.5vw,54px);color:#f5f0e6;text-shadow:2px 2px #111;font:700 12px Arial,sans-serif;letter-spacing:.08em}.header a,.language-toggle{font-family:Arial,'Microsoft YaHei',sans-serif}
+.header .brand{font-size:20px;font-weight:900;letter-spacing:-.06em}
+.header .links{display:flex;gap:clamp(15px,2.8vw,40px);align-items:center}
+.header .links a{font-weight:900;text-transform:uppercase}
+.header .links a:hover{background:var(--yellow);color:#111;text-shadow:none;padding:5px}
+.language-toggle,#work-ring .ring-language{border:0;border-radius:0;background:var(--yellow);color:#111;box-shadow:3px 3px #111;font:900 11px Arial,sans-serif}
+#home .stage{height:100svh;min-height:560px;background:var(--red)}
+#home .look-room{background:var(--red)}
+#home .ring-hero{display:block;position:absolute;inset:0;overflow:hidden;background:var(--red);color:var(--ink)}
+#home .ring-hero::after,#home .ring-hero::before{display:none}
+#home .pixel-universe,#home .afterimage-trail{display:none}
+.bold-home{position:absolute;inset:0;overflow:hidden;background:var(--red);color:#0b0b0b}
+.bold-index{position:absolute;z-index:3;top:100px;left:clamp(20px,4vw,58px);right:clamp(20px,4vw,58px);display:flex;justify-content:space-between;border-top:1px solid #111;padding-top:9px;font:700 10px Arial,sans-serif;letter-spacing:.1em}
+.bold-ghost{position:absolute;top:12%;left:-3%;font:900 clamp(230px,46vw,660px)/.72 Arial,sans-serif;letter-spacing:-.11em;color:#131313;white-space:nowrap}
+.bold-nameplate{position:absolute;z-index:2;left:4.5%;top:29%;display:flex;align-items:baseline;gap:.18em;transform:rotate(-5deg);font:900 clamp(82px,17.3vw,248px)/.79 Arial,sans-serif;letter-spacing:-.095em;color:var(--paper);text-shadow:7px 7px #131313}
+.bold-nameplate span:first-child{color:var(--yellow)}.bold-nameplate i{font-style:normal;color:var(--blue)}
+.bold-blue-panel{position:absolute;z-index:4;left:5%;bottom:14%;width:min(440px,43vw);min-height:130px;padding:20px 24px;background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:12px;box-shadow:8px 8px #101010;transform:rotate(-2deg)}
+.bold-blue-panel b{font-size:clamp(24px,4vw,55px);font-weight:900;letter-spacing:-.08em}.bold-blue-panel span{font-size:clamp(13px,1.5vw,20px);font-weight:900;line-height:1.04}.bold-blue-panel em{font:normal 34px Arial}
+.bold-yellow-note{position:absolute;z-index:3;right:7%;bottom:13%;padding:20px 24px;background:var(--yellow);font:900 clamp(22px,3vw,42px)/.9 Arial,sans-serif;letter-spacing:-.06em;transform:rotate(5deg);box-shadow:6px 6px #111}
+.bold-yellow-note span{display:block;margin-top:17px;font:700 9px Arial;letter-spacing:.12em}
+.bold-red-slash{position:absolute;right:8%;top:20%;width:15vw;height:43%;background:var(--blue);transform:skew(-23deg) rotate(7deg);opacity:.86}
+.bold-footnote{position:absolute;bottom:27px;left:clamp(20px,4vw,58px);margin:0;font:700 10px Arial,sans-serif;letter-spacing:.12em}
+#home .tease{z-index:6;right:clamp(20px,4vw,58px);left:auto;top:auto;bottom:22px;transform:none}
+#home .tease a{padding:12px 15px;background:var(--yellow);color:#111;border:2px solid #111;box-shadow:4px 4px #111;font:900 12px Arial,sans-serif;letter-spacing:.07em;text-shadow:none}
+.home-profile{--bio-line:#191919;--bio-text:#101010;--bio-soft:#302d29;--bio-accent:#1939e5;background:var(--paper);color:#101010}
+.bio-indexline,.bio-chapter{border-color:#191919}.bio-indexline{font-weight:800;color:#111}
+.bio-rail>span,.bio-dates,.bio-skill-group small{color:var(--blue);font-weight:900}
+.bio-rail h2{font:900 clamp(42px,7vw,105px)/.78 Arial,sans-serif;letter-spacing:-.095em;text-transform:uppercase;color:#111}
+.bio-rail p{color:#111;font-weight:700}
+.bio-name-en{color:var(--red);font-weight:900}.bio-name-cn{font-weight:900;letter-spacing:-.06em}.bio-role{font-weight:800}
+.bio-timeline{border-left:3px solid var(--blue)}.bio-timeline li::before{background:var(--red);width:10px;height:10px;left:-25px;transform:rotate(45deg)}
+.bio-timeline h3,.bio-skill-group h3{font-weight:900}.bio-description{color:#393632}
+.bio-skill-group{border-color:#111}.bio-skill-group meter,.bio-skill-group meter::-webkit-meter-bar{background:#ddd8cc}
+.bio-skill-group meter::-webkit-meter-optimum-value,.bio-skill-group meter::-moz-meter-bar{background:var(--blue)}
+.bio-endline a{color:#111;border-color:var(--red);border-width:3px;font-weight:900}
+#work-ring{background:#111;color:#f5f0e6}#work-ring::backdrop{background:#111}
+.ring-header{font-family:Arial,sans-serif;font-weight:900;letter-spacing:.06em;color:#f5f0e6}
+.ring-label{background:var(--yellow);color:#111;padding:6px 8px}
+#work-ring .ring-back{font-weight:900}#work-ring .ring-language{background:var(--yellow);color:#111}
+.ring-scene{image-rendering:auto}.ring-controls{pointer-events:none}
+.ring-instruction{font:900 clamp(20px,3vw,42px)/1 Arial,sans-serif!important;letter-spacing:-.055em!important;color:var(--yellow)}
+.ring-open,#work-ring .ring-prev,#work-ring .ring-next{background:var(--red);color:#111;border:2px solid #111;box-shadow:4px 4px var(--yellow);font-weight:900}
+.ring-hint{color:#f5f0e6;font-weight:800}.ring-ticks button::after{border:1px solid #f4f0e6}
+.ring-ticks button[aria-current=true]::after{background:var(--yellow);border-color:var(--yellow)}
+.ring-detail{background:var(--paper);color:#111}
+.ring-detail .ring-close-project{position:sticky;top:0;z-index:4;padding:15px 0;background:var(--paper);color:#111;border-bottom:2px solid #111;font-weight:900}
+.ring-detail .work-kind{color:var(--blue);font-weight:900}
+.ring-detail h2{font:900 clamp(42px,8vw,110px)/.84 Arial,sans-serif;letter-spacing:-.09em;color:#111}
+.ring-detail .work-summary{color:#272522;font-weight:500}.ring-detail figcaption{border-bottom:2px solid #111}
+.intro{background:var(--yellow);color:#111}.intro-top{border-color:#111;color:#111;font-weight:900}
+.lab{background:var(--blue);color:#f4f0e6;border:0;box-shadow:none}.lab::before{background:var(--red);width:64px;height:8px}
+.word-toggle{border-radius:0;background:var(--yellow);color:#111;border:2px solid #111;font-weight:900}
+.huge{font:900 clamp(45px,10.5vw,170px)/.78 Arial,sans-serif;letter-spacing:-.10em}
+.foot{background:var(--red);color:#111;border-top:3px solid #111}.foot h2{font:900 clamp(55px,11vw,160px)/.78 Arial,sans-serif;letter-spacing:-.105em;color:#111}
+.foot h2::after{content:"";display:inline-block;width:.1em;height:.1em;margin-left:.08em;background:var(--yellow)}.foot p{font-weight:800}
+@media(max-width:650px){
+ .header{padding:15px 14px;gap:9px;flex-wrap:wrap}.header .brand{font-size:16px}.header .links{gap:10px}.header .links a{font-size:10px}.language-toggle{font-size:10px;padding:6px}
+ .bold-index{top:76px;font-size:8px}.bold-ghost{top:22%;font-size:58vw}.bold-nameplate{top:32%;left:2%;font-size:19vw;flex-wrap:wrap;gap:.12em}
+ .bold-blue-panel{left:5%;bottom:18%;width:70%;min-height:105px;padding:12px}.bold-yellow-note{right:5%;bottom:11%;padding:12px;font-size:20px}
+ .bold-footnote{bottom:14px;font-size:8px}#home .tease{right:16px;bottom:48px}
+ .bio-chapter{grid-template-columns:1fr}.bio-rail h2{font-size:58px}
+ .ring-header{padding-inline:12px;font-size:9px}.ring-controls{bottom:max(12px,env(safe-area-inset-bottom))}.ring-instruction{font-size:22px!important}
+ .ring-nav{gap:0}.ring-nav>button{width:28px}.intro-top{font-size:9px}.lab{min-height:300px}
+}
+</style>
 </head>
 <body>
 <canvas id="pixel-trail" aria-hidden="true"></canvas><a class="skip" href="#work">跳到作品</a>
 <header class="header"><a class="brand" href="#home">周占占 / Zoran</a><span>Graphic &amp; Visual Designer</span><nav class="links" aria-label="站内导航"><a href="#work">Work</a><a href="#about">About</a><a href="#play">Playground</a></nav><button class="language-toggle" type="button" aria-label="Switch language">EN</button></header>
 <main id="home">
-<section class="stage" aria-label="Afterimage">
-<div class="room look-room"><div class="ring-hero"><canvas class="pixel-universe" aria-hidden="true"></canvas><canvas class="afterimage-trail" aria-hidden="true"></canvas><h1 class="hero-title" aria-label="Afterimage">AFTERIMAGE.</h1></div></div>
+<section class="stage" aria-label="Zoran Graphic Design">
+<div class="room look-room"><div class="ring-hero"><canvas class="pixel-universe" aria-hidden="true"></canvas><canvas class="afterimage-trail" aria-hidden="true"></canvas><div class="bold-home">
+ <p class="bold-index"><span>ZHANZHAN ZHOU</span><span>VISUAL PRACTICE / 2026</span></p>
+ <div class="bold-ghost" aria-hidden="true">ZORAN</div>
+ <div class="bold-nameplate"><span>VISUAL</span><span>NOISE</span><i>.</i></div>
+ <div class="bold-blue-panel"><b>周占占</b><span>GRAPHIC<br>DESIGNER</span><em>↗</em></div>
+ <div class="bold-yellow-note">MAKE<br>IT MATTER<span>01 / 03</span></div>
+ <div class="bold-red-slash" aria-hidden="true"></div>
+ <p class="bold-footnote">POSTER / IDENTITY / EDITORIAL / IMAGE MAKING</p>
+ </div></div></div>
 <p class="tease"><a href="#work">Enter Work <span aria-hidden="true">↗</span></a></p>
 </section>
 <div class="home-profile" id="about">
@@ -263,7 +434,7 @@ window.portfolioText=(title,field,fallback)=>{
  return field==='title'?row[1]:field==='summary'?row[2]:field==='alt'?row[1]+' project showcase':fallback;
 };
 (()=>{
- const pairs={"周占占 / Zoran": ["周占占 / Zoran", "Zoran"], "ZORAN": ["ZORAN", "ZORAN"], "Work": ["作品", "Work"], "About": ["关于", "About"], "Playground": ["互动", "Playground"], "跳到作品": ["跳到作品", "Skip to work"], "Enter Work": ["进入作品", "Enter Work"], "DESIGNER INDEX": ["设计师档案", "DESIGNER INDEX"], "01 / PROFILE": ["01 / 个人介绍", "01 / PROFILE"], "02 / TIMELINE": ["02 / 工作经历", "02 / TIMELINE"], "03 / TOOLKIT": ["03 / 技能", "03 / TOOLKIT"], "About Me": ["关于我", "About Me"], "个人介绍": ["个人介绍", "Profile"], "Experience": ["工作经历", "Experience"], "工作经历": ["工作经历", "Experience"], "Skills": ["技能", "Skills"], "技能曲线": ["技能曲线", "Skill levels"], "Graphic & Visual Designer": ["平面、视觉设计师", "Graphic & Visual Designer"], "平面、视觉设计师": ["平面、视觉设计师", "Graphic & Visual Designer"], "从字、颜色和构图出发，做让人愿意再看一眼的视觉设计。": ["从字、颜色和构图出发，做让人愿意再看一眼的视觉设计。", "I work with type, colour and composition to create visuals worth a second look."], "杭州斐波创意有限公司": ["杭州斐波创意有限公司", "Hangzhou Feibo Creative Co., Ltd."], "杭州卡沃王有限公司": ["杭州卡沃王有限公司", "Hangzhou Kawo Wang Co., Ltd."], "东莞糖溪科技有限公司": ["东莞糖溪科技有限公司", "Dongguan Tangxi Technology Co., Ltd."], "设计师 / 品牌策划设计": ["设计师 / 品牌策划设计", "Designer / Brand Strategy and Design"], "设计师 / 产品设计": ["设计师 / 产品设计", "Designer / Product Design"], "设计组长": ["设计组长", "Design Team Lead"], "负责品牌线上线下设计，涵盖 VI、KV、KT 板、海报及 PPT。": ["负责品牌线上线下设计，涵盖 VI、KV、KT 板、海报及 PPT。", "Designed online and offline brand materials, including visual identity, key visuals, display boards, posters and presentations."], "负责客户和公司自有项目的线上线下设计，包括球星卡、收藏卡的卡面与包装设计，以及线下落地。": ["负责客户和公司自有项目的线上线下设计，包括球星卡、收藏卡的卡面与包装设计，以及线下落地。", "Designed digital and physical materials for client and internal projects, including sports cards, collectible cards, packaging and production."], "负责 IP 机箱设计、独立站物料设计及设计部门管理。": ["负责 IP 机箱设计、独立站物料设计及设计部门管理。", "Lead the design team and oversee IP themed PC case design and visual materials for the independent online store."], "至今": ["至今", "Present"], "SELF-ASSESSMENT": ["自我评估", "SELF-ASSESSMENT"], "Graphic Design": ["平面设计", "Graphic Design"], "平面设计": ["平面设计", "Graphic Design"], "三维设计": ["三维设计", "3D Design"], "Office Tools": ["办公工具", "Office Tools"], "办公工具": ["办公工具", "Office Tools"], "END OF INDEX": ["档案结束", "END OF INDEX"], "ENTER WORK": ["进入作品", "ENTER WORK"], "平面与视觉设计": ["平面与视觉设计", "Graphic and Visual Design"], "周占占作品集": ["周占占作品集", "Zoran Portfolio"], "Thanks for looking.": ["感谢观看。", "Thanks for looking."], "周占占": ["周占占", "Zoran"], "HOME": ["首页", "HOME"], "SELECTED WORK": ["精选作品", "SELECTED WORK"], "VIEW PROJECT": ["查看作品", "VIEW PROJECT"], "DRAG TO EXPLORE": ["拖动浏览", "DRAG TO EXPLORE"], "BACK TO WORK": ["返回作品", "BACK TO WORK"], "PRIVATE STUDY / 04": ["个人研究 / 04", "PRIVATE STUDY / 04"]}, originals=new WeakMap();
+ const pairs={"周占占 / Zoran": ["周占占 / Zoran", "Zoran"], "ZORAN": ["ZORAN", "ZORAN"], "Work": ["作品", "Work"], "About": ["关于", "About"], "Playground": ["互动", "Playground"], "跳到作品": ["跳到作品", "Skip to work"], "Enter Work": ["进入作品", "Enter Work"], "DESIGNER INDEX": ["设计师档案", "DESIGNER INDEX"], "01 / PROFILE": ["01 / 个人介绍", "01 / PROFILE"], "02 / TIMELINE": ["02 / 工作经历", "02 / TIMELINE"], "03 / TOOLKIT": ["03 / 技能", "03 / TOOLKIT"], "About Me": ["关于我", "About Me"], "个人介绍": ["个人介绍", "Profile"], "Experience": ["工作经历", "Experience"], "工作经历": ["工作经历", "Experience"], "Skills": ["技能", "Skills"], "技能曲线": ["技能曲线", "Skill levels"], "Graphic & Visual Designer": ["平面、视觉设计师", "Graphic & Visual Designer"], "平面、视觉设计师": ["平面、视觉设计师", "Graphic & Visual Designer"], "从字、颜色和构图出发，做让人愿意再看一眼的视觉设计。": ["从字、颜色和构图出发，做让人愿意再看一眼的视觉设计。", "I work with type, colour and composition to create visuals worth a second look."], "杭州斐波创意有限公司": ["杭州斐波创意有限公司", "Hangzhou Feibo Creative Co., Ltd."], "杭州卡沃王有限公司": ["杭州卡沃王有限公司", "Hangzhou Kawo Wang Co., Ltd."], "东莞糖溪科技有限公司": ["东莞糖溪科技有限公司", "Dongguan Tangxi Technology Co., Ltd."], "设计师 / 品牌策划设计": ["设计师 / 品牌策划设计", "Designer / Brand Strategy and Design"], "设计师 / 产品设计": ["设计师 / 产品设计", "Designer / Product Design"], "设计组长": ["设计组长", "Design Team Lead"], "负责品牌线上线下设计，涵盖 VI、KV、KT 板、海报及 PPT。": ["负责品牌线上线下设计，涵盖 VI、KV、KT 板、海报及 PPT。", "Designed online and offline brand materials, including visual identity, key visuals, display boards, posters and presentations."], "负责客户和公司自有项目的线上线下设计，包括球星卡、收藏卡的卡面与包装设计，以及线下落地。": ["负责客户和公司自有项目的线上线下设计，包括球星卡、收藏卡的卡面与包装设计，以及线下落地。", "Designed digital and physical materials for client and internal projects, including sports cards, collectible cards, packaging and production."], "负责 IP 机箱设计、独立站物料设计及设计部门管理。": ["负责 IP 机箱设计、独立站物料设计及设计部门管理。", "Lead the design team and oversee IP themed PC case design and visual materials for the independent online store."], "至今": ["至今", "Present"], "SELF-ASSESSMENT": ["自我评估", "SELF-ASSESSMENT"], "Graphic Design": ["平面设计", "Graphic Design"], "平面设计": ["平面设计", "Graphic Design"], "三维设计": ["三维设计", "3D Design"], "Office Tools": ["办公工具", "Office Tools"], "办公工具": ["办公工具", "Office Tools"], "END OF INDEX": ["档案结束", "END OF INDEX"], "ENTER WORK": ["进入作品", "ENTER WORK"], "平面与视觉设计": ["平面与视觉设计", "Graphic and Visual Design"], "周占占作品集": ["周占占作品集", "Zoran Portfolio"], "Thanks for looking.": ["感谢观看。", "Thanks for looking."], "周占占": ["周占占", "Zoran"], "HOME": ["首页", "HOME"], "SELECTED WORK": ["精选作品", "SELECTED WORK"], "VIEW PROJECT": ["查看作品", "VIEW PROJECT"], "DRAG TO EXPLORE": ["拖动浏览", "DRAG TO EXPLORE"], "BACK TO WORK": ["返回作品", "BACK TO WORK"], "PRIVATE STUDY / 04": ["个人研究 / 04", "PRIVATE STUDY / 04"], "ZHANZHAN ZHOU": ["周占占", "ZHANZHAN ZHOU"], "VISUAL PRACTICE / 2026": ["视觉实践 / 2026", "VISUAL PRACTICE / 2026"], "VISUAL": ["视觉", "VISUAL"], "NOISE": ["表达", "NOISE"], "GRAPHIC": ["平面", "GRAPHIC"], "DESIGNER": ["设计师", "DESIGNER"], "MAKE": ["创造", "MAKE"], "IT MATTER": ["有态度", "IT MATTER"], "POSTER / IDENTITY / EDITORIAL / IMAGE MAKING": ["海报 / 品牌 / 编辑 / 视觉创作", "POSTER / IDENTITY / EDITORIAL / IMAGE MAKING"]}, originals=new WeakMap();
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;while(node=walker.nextNode()){
   if(node.parentElement.closest('script,style,canvas,svg'))continue;
@@ -359,7 +530,7 @@ window.portfolioText=(title,field,fallback)=>{
 })();
 (() => {
  const dlg=document.querySelector('#work-ring'), old=document.querySelector('#work'), cvs=dlg.querySelector('canvas'), ctx=cvs.getContext('2d'), detail=dlg.querySelector('.ring-detail'), ticks=dlg.querySelector('.ring-ticks'), prev=dlg.querySelector('.ring-prev'), next=dlg.querySelector('.ring-next'), open=dlg.querySelector('.ring-open'), back=dlg.querySelector('.ring-back'), close=dlg.querySelector('.ring-close-project');
- const light=matchMedia('(prefers-reduced-motion: reduce)'), ink='#090611', tau=2*Math.PI;
+ const light=matchMedia('(prefers-reduced-motion: reduce)'), ink='#090909', tau=2*Math.PI;
  const items=[...old.querySelectorAll('figure')].map((figure,i)=>({src:figure.dataset.workSrc,alt:figure.dataset.workAlt,title:figure.querySelector('figcaption').textContent.trim(),group:figure.dataset.kind,summary:figure.dataset.summary,width:figure.dataset.width,height:figure.dataset.height,serial:i+1}));
  if(!items.length)return;
  const surface=document.createElement('canvas'), paint=surface.getContext('2d'), wrap=(n,m)=>((n%m)+m)%m;
@@ -369,16 +540,16 @@ window.portfolioText=(title,field,fallback)=>{
    if(item.texture)return item.texture;
    const c=document.createElement('canvas');c.width=700;c.height=303;
    const g=c.getContext('2d'),w=c.width,h=c.height;
-   const colors=[['#493477','#7943ae'],['#383071','#664ab3'],['#41235f','#8652af'],['#3b347d','#805ad3'],['#4f2a78','#7648bc'],['#333071','#6655aa'],['#452364','#7953a8'],['#473276','#7653bb']];
+   const colors=[['#ed3f2e','#1838dd'],['#1633d7','#f1d82d'],['#ef402e','#f1cf25'],['#1d39e4','#ec4030'],['#ed432e','#2345d9'],['#1c36da','#ecdb32'],['#ee422f','#f1d52b']];
    const colorset=colors[(item.serial-1)%colors.length];
-   g.fillStyle='#110a20';g.fillRect(0,0,w,h);
+   g.fillStyle='#111111';g.fillRect(0,0,w,h);
    const wash=(x,y,r,colour)=>{const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,colour+'c9');l.addColorStop(.38,colour+'79');l.addColorStop(1,colour+'00');g.fillStyle=l;g.fillRect(0,0,w,h);};
    wash(116+(item.serial%3)*79,214,244,colorset[0]);wash(561-(item.serial%4)*44,76,289,colorset[1]);
    const shade=g.createLinearGradient(0,0,0,h);shade.addColorStop(0,'#070a146e');shade.addColorStop(.52,'#0b0d1612');shade.addColorStop(1,'#0a0c176d');
    g.fillStyle=shade;g.fillRect(0,0,w,h);
    g.strokeStyle='#f3ebde50';g.lineWidth=1;g.beginPath();g.moveTo(32,39);g.lineTo(w-32,39);g.moveTo(32,h-39);g.lineTo(w-32,h-39);g.stroke();
-   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#dfd8c7';g.font='500 16px Arial,sans-serif';g.fillText(item.group,w/2,80);
-   g.fillStyle='#f7f1e8';g.font='700 48px ZoranPixel,"Microsoft YaHei","PingFang SC",Arial,sans-serif';g.fillText(window.portfolioText(item.title,'title',item.title),w/2,151,w*.86);
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f4f0e8';g.font='500 16px Arial,sans-serif';g.fillText(item.group,w/2,80);
+   g.fillStyle='#f7f3eb';g.font='700 48px ZoranPixel,"Microsoft YaHei","PingFang SC",Arial,sans-serif';g.fillText(window.portfolioText(item.title,'title',item.title),w/2,151,w*.86);
    g.fillStyle='#e3d9cb';g.font='500 14px Arial,sans-serif';g.fillText('STUDY  /  '+String(item.serial).padStart(2,'0'),w/2,218);
    item.texture=c;return c;
  }
@@ -472,7 +643,7 @@ window.portfolioText=(title,field,fallback)=>{
    if(Math.abs(pos-target)<.001&&!drag){pos=target;if(Math.abs(pos)>items.length*10){pos=target=wrap(target,items.length);}}
    ctx.setTransform(D,0,0,D,0,0);paint.setTransform(D,0,0,D,0,0);
    paint.clearRect(0,0,W,H);ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
-   const halo=ctx.createRadialGradient(W*.5,H*.58,0,W*.5,H*.58,Math.max(W,H)*.54);halo.addColorStop(0,'#201031');halo.addColorStop(.57,'#10091c');halo.addColorStop(1,ink);ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+   const halo=ctx.createRadialGradient(W*.5,H*.58,0,W*.5,H*.58,Math.max(W,H)*.54);halo.addColorStop(0,'#321516');halo.addColorStop(.57,'#151111');halo.addColorStop(1,ink);ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
    scenery(now);
    hit=[];
    const c=Math.round(pos), fr=c-pos;
